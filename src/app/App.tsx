@@ -1,12 +1,11 @@
-import HomePage from '../pages/HomePage'
+import { AppLayout } from "../shared/ui/AppLayout";
+import HomePage  from "../pages/HomePage";
 
-function App() {
+export const App = () => {
   return (
-    <div>
-      <h1>Cloud Admin Dashboard</h1>
+    <AppLayout>
       <HomePage />
-    </div>
-  )
-}
-
+    </AppLayout>
+  );
+};
 export default App
