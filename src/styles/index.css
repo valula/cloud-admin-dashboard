@@ -107,11 +107,55 @@ html, body, #root {
 }
 
 .app-nav__item {
-  display: block;
-  padding: 10px 12px;
-  border-radius: 10px;
-  color: #d1d5db;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border-radius: 12px;
   text-decoration: none;
+}
+
+.app-nav__icon {
+  width: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 20px;
+  line-height: 0;
+}
+
+.app-nav__label {
+  white-space: nowrap;
+}
+/* collapsed sidebar behavior */
+.app-sidebar.is-collapsed .app-nav__label {
+  display: none;
+}
+
+.app-sidebar.is-collapsed .app-nav__item {
+  width: 44px;
+  justify-content: center;
+  padding: 0;
+}
+.icon-button {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+
+  background: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: rgba(0, 0, 0, 0.05);
 }
 
 .app-nav__item:hover {
@@ -208,4 +252,60 @@ html, body, #root {
   height: calc(100% - 64px);
   background: rgba(0, 0, 0, 0.4);
   z-index: 900;
+}
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.page-header__title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.page-header__subtitle {
+  margin: 8px 0 0;
+  opacity: 0.75;
+}
+
+.page-header__actions button {
+  padding: 8px 12px;
+}
+.resource-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+.resource-table th {
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.resource-table td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  font-size: 14px;
+}
+
+.resource-table tbody tr:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.table-state {
+  margin-top: 24px;
+  opacity: 0.7;
 }

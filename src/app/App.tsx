@@ -1,11 +1,5 @@
-import { AppLayout } from "../shared/ui/AppLayout";
-import HomePage  from "../pages/HomePage";
+import AppRoutes from './AppRoutes'
 
-export const App = () => {
-  return (
-    <AppLayout>
-      <HomePage />
-    </AppLayout>
-  );
-};
-export default App
+export default function App() {
+  return <AppRoutes />
+}

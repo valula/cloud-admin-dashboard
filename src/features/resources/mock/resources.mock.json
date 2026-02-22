@@ -1,0 +1,26 @@
+[
+  {
+    "id": "res_001",
+    "name": "edge-gateway-1",
+    "type": "gateway",
+    "region": "us-east-1",
+    "status": "pending",
+    "createdAt": "2026-02-22T10:10:00.000Z"
+  },
+  {
+    "id": "res_002",
+    "name": "billing-db",
+    "type": "database",
+    "region": "eu-west-1",
+    "status": "active",
+    "createdAt": "2026-02-21T14:25:00.000Z"
+  },
+  {
+    "id": "res_003",
+    "name": "search-indexer",
+    "type": "worker",
+    "region": "us-west-2",
+    "status": "failed",
+    "createdAt": "2026-02-20T09:05:00.000Z"
+  }
+]

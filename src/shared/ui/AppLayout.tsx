@@ -1,12 +1,10 @@
+import { Outlet } from "react-router-dom";
 import { AppHeader } from "./AppHeader";
 import { AppSidebar } from "./AppSidebar";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 
-type AppLayoutProps = {
-    children: ReactNode;
-};
 
-export const AppLayout = ({ children }: AppLayoutProps) => {
+export const AppLayout = () => {
     const [isCollapsed, setIsCollapsed] = useState(() => window.innerWidth < 900);
     const [isMobile, setIsMobile] = useState(window.innerWidth < 900);
     useEffect(() => {
@@ -33,27 +31,27 @@ export const AppLayout = ({ children }: AppLayoutProps) => {
         return () => window.removeEventListener("keydown", handleKey);
     }, []);
 
-   return (
-  <div className={`app-layout ${isCollapsed ? "is-collapsed" : ""} ${isMobile ? "is-mobile" : ""}`}>
-    <AppHeader
-      isCollapsed={isCollapsed}
-      onToggleSidebar={() => setIsCollapsed((prev) => !prev)}
-    />
+    return (
+        <div className={`app-layout ${isCollapsed ? "is-collapsed" : ""} ${isMobile ? "is-mobile" : ""}`}>
+            <AppHeader
+                isCollapsed={isCollapsed}
+                onToggleSidebar={() => setIsCollapsed((prev) => !prev)}
+            />
 
-    <div className="app-body">
-      {isMobile && !isCollapsed && (
-        <div className="app-backdrop" onClick={() => setIsCollapsed(true)} />
-      )}
+            <div className="app-body">
+                {isMobile && !isCollapsed && (
+                    <div className="app-backdrop" onClick={() => setIsCollapsed(true)} />
+                )}
 
-      <AppSidebar
-        isCollapsed={isCollapsed}
-        onCollapse={() => setIsCollapsed(true)}
-      />
+                <AppSidebar
+                    isCollapsed={isCollapsed}
+                    onCollapse={() => setIsCollapsed(true)}
+                />
 
-      <main className="app-content">
-        <div className="app-content__inner">{children}</div>
-      </main>
-    </div>
-  </div>
-);
+                <main className="app-content">
+                    <div className="app-content__inner"><Outlet /></div>
+                </main>
+            </div>
+        </div>
+    );
 };
